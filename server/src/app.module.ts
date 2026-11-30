@@ -19,6 +19,7 @@ import { WishlistModule } from './wishlist/wishlist.module';
 import { AuditModule } from './common/audit/audit.module';
 import { CsrfGuard } from './auth/guards/csrf.guard';
 import { DietWeightModule } from './diet-weight/diet-weight.module';
+import { DietCircumferenceModule } from './diet-circumference/diet-circumference.module';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { DietWeightModule } from './diet-weight/diet-weight.module';
     WishlistSagaModule,
     WishlistModule,
     DietWeightModule,
+    DietCircumferenceModule,
   ],
   providers: [
     {
