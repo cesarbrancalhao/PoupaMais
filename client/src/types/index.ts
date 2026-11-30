@@ -14,3 +14,4 @@ export * from './diet-weight';
 export * from './diet-circumference';
 export * from './diet-bmr';
 export * from './diet-macro';
+export * from './diet-water';

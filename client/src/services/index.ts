@@ -17,3 +17,4 @@ export * from './diet-weight.service';
 export * from './diet-circumference.service';
 export * from './diet-bmr.service';
 export * from './diet-macro.service';
+export * from './diet-water.service';
