@@ -22,6 +22,7 @@ import { DietWeightModule } from './diet-weight/diet-weight.module';
 import { DietCircumferenceModule } from './diet-circumference/diet-circumference.module';
 import { DietBmrModule } from './diet-bmr/diet-bmr.module';
 import { DietMacroModule } from './diet-macro/diet-macro.module';
+import { DietWaterModule } from './diet-water/diet-water.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { DietMacroModule } from './diet-macro/diet-macro.module';
     DietCircumferenceModule,
     DietBmrModule,
     DietMacroModule,
+    DietWaterModule,
   ],
   providers: [
     {
