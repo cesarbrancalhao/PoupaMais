@@ -28,7 +28,7 @@ export class PasswordResetService {
     this.emailRateLimiter.enforce('password-reset', email);
 
     const userResult = await this.databaseService.query(
-      'SELECT id, name FROM users WHERE email = $1',
+      'SELECT id, name, language FROM users WHERE email = $1',
       [email],
     );
 
@@ -38,12 +38,7 @@ export class PasswordResetService {
 
     const user = userResult.rows[0];
 
-    const configResult = await this.databaseService.query(
-      'SELECT language FROM config WHERE user_id = $1',
-      [user.id],
-    );
-
-    const language = configResult.rows[0]?.language || 'portuguese';
+    const language = user.language || 'portuguese';
 
     const code = this.generateOTP();
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
