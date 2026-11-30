@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Goal, LineChart, Settings, SquareStack, LogOut, Menu, FileText, Heart, ChevronDown } from 'lucide-react'
+import { Goal, LineChart, Settings, SquareStack, LogOut, Menu, FileText, Heart, ChevronDown, Apple } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/app/terminology/LanguageContext'
 import { sidebar } from '@/app/terminology/language/sidebar'
@@ -48,7 +48,7 @@ export default function Sidebar() {
       open: lifeOpen,
       setOpen: () => setLifeOpen(!lifeOpen),
       items: [
-        { name: t(sidebar.soon), href: null, icon: null },
+        { name: t(sidebar.diet), href: '/diet', icon: <Apple className="w-5 h-5" /> },
       ],
     },
   ]

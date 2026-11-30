@@ -38,7 +38,12 @@ export const sidebar = {
   soon: {
     pt: 'Em breve',
     en: 'Coming soon',
-    es: 'Próximamente',
+    es: 'Proximamente',
+  },
+  diet: {
+    pt: 'Dieta',
+    en: 'Diet',
+    es: 'Dieta',
   },
 
   logout: {

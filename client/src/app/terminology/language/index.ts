@@ -9,6 +9,7 @@ export * from './analysis';
 export * from './settings';
 export * from './reports';
 export * from './wishlist';
+export * from './diet';
 
 export * from './modals/addDashboard';
 export * from './modals/editDashboard';

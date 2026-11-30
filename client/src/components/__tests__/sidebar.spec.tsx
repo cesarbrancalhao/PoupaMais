@@ -53,12 +53,12 @@ describe('Sidebar', () => {
     expect(screen.getByText('Relatórios')).toBeInTheDocument();
   });
 
-  it('should show the Soon label after clicking the Life header', async () => {
+  it('should show the Diet link after clicking the Life header', async () => {
     render(<Sidebar />);
     await userEvent.click(screen.getByText('Vida'));
 
     await waitFor(() => {
-      expect(screen.getByText('Em breve')).toBeInTheDocument();
+      expect(screen.getByText('Dieta')).toBeInTheDocument();
     });
   });
 
@@ -83,12 +83,12 @@ describe('Sidebar', () => {
 
     await userEvent.click(lifeHeader);
     await waitFor(() => {
-      expect(screen.getByText('Em breve')).toBeInTheDocument();
+      expect(screen.getByText('Dieta')).toBeInTheDocument();
     });
 
     await userEvent.click(lifeHeader);
     await waitFor(() => {
-      expect(screen.queryByText('Em breve')).not.toBeInTheDocument();
+      expect(screen.queryByText('Dieta')).not.toBeInTheDocument();
     });
   });
 
@@ -107,16 +107,16 @@ describe('Sidebar', () => {
     expect(screen.getByText('Relatórios').closest('a')).toHaveAttribute('href', '/reports');
   });
 
-  it('should not render Soon as a clickable link', async () => {
+  it('should render Diet as a clickable link', async () => {
     render(<Sidebar />);
     await userEvent.click(screen.getByText('Vida'));
 
     await waitFor(() => {
-      expect(screen.getByText('Em breve')).toBeInTheDocument();
+      expect(screen.getByText('Dieta')).toBeInTheDocument();
     });
 
-    const soonElement = screen.getByText('Em breve');
-    expect(soonElement.closest('a')).toBeNull();
+    const dietElement = screen.getByText('Dieta');
+    expect(dietElement.closest('a')).toHaveAttribute('href', '/diet');
   });
 
   it('should always show Settings link outside dropdowns', () => {
