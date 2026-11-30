@@ -18,6 +18,7 @@ import { WishlistSagaModule } from './wishlist-saga/wishlist-saga.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { AuditModule } from './common/audit/audit.module';
 import { CsrfGuard } from './auth/guards/csrf.guard';
+import { DietWeightModule } from './diet-weight/diet-weight.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { CsrfGuard } from './auth/guards/csrf.guard';
     WishlistTypeModule,
     WishlistSagaModule,
     WishlistModule,
+    DietWeightModule,
   ],
   providers: [
     {
