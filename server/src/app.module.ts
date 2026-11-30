@@ -20,6 +20,7 @@ import { AuditModule } from './common/audit/audit.module';
 import { CsrfGuard } from './auth/guards/csrf.guard';
 import { DietWeightModule } from './diet-weight/diet-weight.module';
 import { DietCircumferenceModule } from './diet-circumference/diet-circumference.module';
+import { DietBmrModule } from './diet-bmr/diet-bmr.module';
 
 @Module({
   imports: [
@@ -50,6 +51,7 @@ import { DietCircumferenceModule } from './diet-circumference/diet-circumference
     WishlistModule,
     DietWeightModule,
     DietCircumferenceModule,
+    DietBmrModule,
   ],
   providers: [
     {
