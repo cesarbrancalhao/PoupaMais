@@ -15,3 +15,4 @@ export * from './wishlist-sagas.service';
 export * from './wishlist.service';
 export * from './diet-weight.service';
 export * from './diet-circumference.service';
+export * from './diet-bmr.service';

@@ -12,3 +12,4 @@ export * from './wishlist-saga';
 export * from './wishlist';
 export * from './diet-weight';
 export * from './diet-circumference';
+export * from './diet-bmr';
