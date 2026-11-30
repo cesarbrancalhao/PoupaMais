@@ -116,6 +116,11 @@ export const auth = {
     en: 'Send Email',
     es: 'Enviar correo',
   },
+  sendRecoveryLoading: {
+    pt: 'Enviando email...',
+    en: 'Sending email...',
+    es: 'Enviando correo...',
+  },
   backToLogin: {
     pt: 'Voltar para o login',
     en: 'Back to login',

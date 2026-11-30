@@ -108,7 +108,7 @@ export default function RecoverPage() {
             disabled={loading}
             className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? t(auth.loading) : t(auth.sendRecoveryEmail)}
+            {loading ? t(auth.sendRecoveryLoading) : t(auth.sendRecoveryEmail)}
           </button>
         </form>
 
