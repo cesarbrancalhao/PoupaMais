@@ -10,3 +10,4 @@ export * from './auth';
 export * from './wishlist-type';
 export * from './wishlist-saga';
 export * from './wishlist';
+export * from './diet-weight';
