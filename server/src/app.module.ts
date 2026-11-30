@@ -21,6 +21,7 @@ import { CsrfGuard } from './auth/guards/csrf.guard';
 import { DietWeightModule } from './diet-weight/diet-weight.module';
 import { DietCircumferenceModule } from './diet-circumference/diet-circumference.module';
 import { DietBmrModule } from './diet-bmr/diet-bmr.module';
+import { DietMacroModule } from './diet-macro/diet-macro.module';
 
 @Module({
   imports: [
@@ -52,6 +53,7 @@ import { DietBmrModule } from './diet-bmr/diet-bmr.module';
     DietWeightModule,
     DietCircumferenceModule,
     DietBmrModule,
+    DietMacroModule,
   ],
   providers: [
     {
