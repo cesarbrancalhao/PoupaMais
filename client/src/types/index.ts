@@ -11,3 +11,4 @@ export * from './wishlist-type';
 export * from './wishlist-saga';
 export * from './wishlist';
 export * from './diet-weight';
+export * from './diet-circumference';
