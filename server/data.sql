@@ -168,6 +168,72 @@ CREATE INDEX idx_wishlist_user_id ON wishlist(user_id);
 CREATE INDEX idx_wishlist_type_id ON wishlist(wishlist_type_id);
 CREATE INDEX idx_wishlist_saga_id ON wishlist(saga_id);
 
+CREATE TABLE diet_weight (
+    id SERIAL PRIMARY KEY,
+    weight_kg DECIMAL(5,2) NOT NULL CHECK (weight_kg > 0),
+    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE diet_circumference (
+    id SERIAL PRIMARY KEY,
+    neck_cm DECIMAL(5,2) NOT NULL CHECK (neck_cm > 0),
+    waist_cm DECIMAL(5,2) NOT NULL CHECK (waist_cm > 0),
+    hip_cm DECIMAL(5,2) CHECK (hip_cm > 0),
+    height_cm DECIMAL(5,2) NOT NULL CHECK (height_cm > 0),
+    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE diet_bmr_params (
+    id SERIAL PRIMARY KEY,
+    age INT NOT NULL CHECK (age > 0 AND age < 150),
+    height_cm DECIMAL(5,2) NOT NULL CHECK (height_cm > 0),
+    weight_kg DECIMAL(5,2) NOT NULL CHECK (weight_kg > 0),
+    gender VARCHAR(10) NOT NULL CHECK (gender IN ('male', 'female')),
+    activity_level VARCHAR(20) NOT NULL CHECK (activity_level IN ('sedentary', 'light', 'moderate', 'active', 'very_active')),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE(user_id)
+);
+
+CREATE TABLE diet_macro_split (
+    id SERIAL PRIMARY KEY,
+    day_type VARCHAR(30) NOT NULL CHECK (day_type IN ('training', 'training_cardio', 'cardio', 'off')),
+    protein_pct DECIMAL(5,2) NOT NULL CHECK (protein_pct >= 0 AND protein_pct <= 100),
+    carbs_pct DECIMAL(5,2) NOT NULL CHECK (carbs_pct >= 0 AND carbs_pct <= 100),
+    fat_pct DECIMAL(5,2) NOT NULL CHECK (fat_pct >= 0 AND fat_pct <= 100),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE diet_water_intake (
+    id SERIAL PRIMARY KEY,
+    amount_ml INT NOT NULL CHECK (amount_ml > 0),
+    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE diet_water_goal (
+    id SERIAL PRIMARY KEY,
+    goal_ml INT NOT NULL CHECK (goal_ml > 0),
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE(user_id)
+);
+
+CREATE INDEX idx_diet_weight_user_id ON diet_weight(user_id);
+CREATE INDEX idx_diet_weight_date ON diet_weight(user_id, date);
+CREATE INDEX idx_diet_circumference_user_id ON diet_circumference(user_id);
+CREATE INDEX idx_diet_bmr_params_user_id ON diet_bmr_params(user_id);
+CREATE INDEX idx_diet_macro_split_user_id ON diet_macro_split(user_id);
+CREATE INDEX idx_diet_water_intake_user_id ON diet_water_intake(user_id);
+CREATE INDEX idx_diet_water_intake_date ON diet_water_intake(user_id, date);
+CREATE INDEX idx_diet_water_goal_user_id ON diet_water_goal(user_id);
+
 CREATE OR REPLACE FUNCTION update_goal_current_value()
 RETURNS TRIGGER AS $$
 DECLARE
