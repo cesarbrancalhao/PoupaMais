@@ -13,3 +13,4 @@ export * from './wishlist';
 export * from './diet-weight';
 export * from './diet-circumference';
 export * from './diet-bmr';
+export * from './diet-macro';
